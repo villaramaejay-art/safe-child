@@ -258,7 +258,7 @@ export default function App() {
     return (
       <main className="app-shell lock-screen">
         <form className="lock-card" onSubmit={unlockApp}>
-          <div className="lock-card__icon"><KidIcon name="lock" size={28} /></div>
+          <img className="lock-card__logo" src={`${process.env.PUBLIC_URL}/safechild-logo.svg`} alt="SafeChild" />
           <p className="eyebrow">Guardian protection</p>
           <h1>SafeChild is locked</h1>
           <p>Enter the device PIN to view saved child profiles.</p>

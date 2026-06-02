@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 150" role="img" aria-label="SafeChild logo">
+  <defs>
+    <linearGradient id="wordSafe" x1="145" y1="36" x2="324" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#327bd6"/>
+      <stop offset="1" stop-color="#205eb9"/>
+    </linearGradient>
+    <linearGradient id="wordChild" x1="145" y1="79" x2="360" y2="127" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29b9c8"/>
+      <stop offset="1" stop-color="#178ba9"/>
+    </linearGradient>
+  </defs>
+  <image href="safechild-mark.svg" width="136" height="136" x="2" y="7"/>
+  <text x="145" y="72" fill="url(#wordSafe)" font-family="Arial, sans-serif" font-size="56" font-weight="700">Safe</text>
+  <text x="145" y="127" fill="url(#wordChild)" font-family="Arial, sans-serif" font-size="56" font-weight="700">Child</text>
+</svg>

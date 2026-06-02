@@ -1,5 +1,6 @@
 import React from 'react';
 import KidIcon from '../components/KidIcon';
+import Brand from '../components/Brand';
 import boyFrontImg from '../assets/boy_front.jpg';
 import girlFrontImg from '../assets/girl_front.jpg';
 
@@ -24,10 +25,7 @@ export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, o
   return (
     <section className="profiles-screen">
       <header className="profiles-header">
-        <div className="brand">
-          <span className="brand__mark"><KidIcon name="heart" size={16} /></span>
-          <span>SafeChild</span>
-        </div>
+        <Brand />
         <div className="profiles-header__actions">
           <span className={`status-pill status-pill--${cloudStatus}`} title={status.title}>
             <i /> {status.label}

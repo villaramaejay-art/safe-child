@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SafeChild shield logo">
+  <defs>
+    <linearGradient id="shield" x1="20" y1="14" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#37c7d4"/>
+      <stop offset="1" stop-color="#178ba9"/>
+    </linearGradient>
+    <linearGradient id="child" x1="45" y1="48" x2="78" y2="101" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3d90eb"/>
+      <stop offset="1" stop-color="#2467c9"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8c14 12 29 18 47 22 0 35-12 61-47 86C29 91 17 65 17 30 35 26 50 20 64 8Z" fill="#e8fbff" stroke="url(#shield)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M16 74c2 18 10 30 29 39 7 3 13 7 19 13 6-6 12-10 19-13 19-9 27-21 29-39" fill="none" stroke="#24a8ba" stroke-width="10" stroke-linecap="round"/>
+  <path d="M37 87c9 6 17 14 27 30 10-16 18-24 27-30" fill="none" stroke="#24a8ba" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="64" cy="58" r="11" fill="url(#child)"/>
+  <path d="M45 70c6 9 11 12 19 13 8-1 13-4 19-13M64 80v20c0 9 15 10 17 0 2-7-5-11-11-7" fill="none" stroke="url(#child)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 30c-5-8-16-5-16 4 0 7 16 16 16 16s16-9 16-16c0-9-11-12-16-4Z" fill="#ff9f55" stroke="#f47d38" stroke-width="2"/>
+</svg>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import KidIcon from '../components/KidIcon';
+import Brand from '../components/Brand';
 
 const steps = [
   { label: 'Basics', title: 'Tell us about the child', subtitle: 'Start with the details a responder can quickly recognize.' },
@@ -89,10 +90,7 @@ export default function Onboarding({
         <button className="text-button" onClick={step > 1 ? () => setStep(step - 1) : onCancel} disabled={!canCancel && step === 1}>
           {step > 1 || canCancel ? 'Back' : ''}
         </button>
-        <div className="brand brand--center">
-          <span className="brand__mark"><KidIcon name="heart" size={16} /></span>
-          <span>SafeChild</span>
-        </div>
+        <Brand center />
         <span className="step-count">{step}/{steps.length}</span>
       </header>
 
