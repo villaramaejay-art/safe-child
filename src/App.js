@@ -5,6 +5,14 @@ import Dashboard from './pages/Dashboard';
 import Onboarding from './pages/Onboarding';
 import ProfileSelector from './pages/ProfileSelector';
 import ResponderCard from './components/ResponderCard';
+import {
+  deleteCloudProfile,
+  loadCloudProfiles,
+  loadLocalProfiles,
+  saveCloudProfile,
+  saveLocalProfiles,
+  syncLocalProfiles,
+} from './data/profileRepository';
 
 const EMPTY_PROFILE = {
   name: '',
@@ -21,6 +29,10 @@ const EMPTY_PROFILE = {
   guardianPhone: '',
 };
 
+const getCloudErrorStatus = (error) => (
+  error.message.includes('Anonymous sign-ins are disabled') ? 'setup-required' : 'offline'
+);
+
 export default function App() {
   const [appState, setAppState] = useState('onboarding');
   const [step, setStep] = useState(1);
@@ -31,22 +43,42 @@ export default function App() {
   const [activeProfileId, setActiveProfileId] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [draftProfile, setDraftProfile] = useState(EMPTY_PROFILE);
+  const [cloudStatus, setCloudStatus] = useState(process.env.NODE_ENV === 'test' ? 'offline' : 'loading');
 
   useEffect(() => {
-    try {
-      const savedProfiles = JSON.parse(localStorage.getItem('safechild_profiles') || '[]');
-      if (Array.isArray(savedProfiles) && savedProfiles.length > 0) {
-        setProfiles(savedProfiles);
+    const initializeProfiles = async () => {
+      const localProfiles = loadLocalProfiles();
+      if (localProfiles.length > 0) {
+        setProfiles(localProfiles);
         setAppState('selector');
       }
-    } catch {
-      localStorage.removeItem('safechild_profiles');
-    }
+
+      try {
+        const cloudProfiles = await loadCloudProfiles();
+        if (cloudProfiles === null) {
+          return;
+        }
+
+        if (cloudProfiles.length === 0 && localProfiles.length > 0) {
+          await syncLocalProfiles(localProfiles);
+        } else if (cloudProfiles.length > 0) {
+          setProfiles(cloudProfiles);
+          saveLocalProfiles(cloudProfiles);
+          setAppState('selector');
+        }
+        setCloudStatus('synced');
+      } catch (error) {
+        console.error('Supabase profile sync failed:', error.message);
+        setCloudStatus(getCloudErrorStatus(error));
+      }
+    };
+
+    initializeProfiles();
   }, []);
 
   const saveProfiles = (nextProfiles) => {
     setProfiles(nextProfiles);
-    localStorage.setItem('safechild_profiles', JSON.stringify(nextProfiles));
+    saveLocalProfiles(nextProfiles);
   };
 
   const resetDraft = () => {
@@ -85,6 +117,12 @@ export default function App() {
       : [...profiles, newProfile];
 
     saveProfiles(updatedProfiles);
+    saveCloudProfile(newProfile)
+      .then(() => setCloudStatus('synced'))
+      .catch((error) => {
+        console.error('Supabase profile save failed:', error.message);
+        setCloudStatus(getCloudErrorStatus(error));
+      });
     setActiveProfileId(newProfile.id);
     resetDraft();
     setAppState('dashboard');
@@ -93,6 +131,12 @@ export default function App() {
   const deleteProfile = (idToRemove) => {
     const updatedProfiles = profiles.filter((profile) => profile.id !== idToRemove);
     saveProfiles(updatedProfiles);
+    deleteCloudProfile(idToRemove)
+      .then(() => setCloudStatus('synced'))
+      .catch((error) => {
+        console.error('Supabase profile delete failed:', error.message);
+        setCloudStatus(getCloudErrorStatus(error));
+      });
     if (activeProfileId === idToRemove) setActiveProfileId(null);
   };
 
@@ -156,6 +200,7 @@ export default function App() {
           onAdd={startNewProfile}
           onDelete={deleteProfile}
           onEdit={startEditProfile}
+          cloudStatus={cloudStatus}
         />
       )}
 

@@ -36,6 +36,12 @@ body { margin: 0; background: #e8f0ff; color: var(--ink); }
 .profiles-header, .onboarding__header { display: flex; align-items: center; justify-content: space-between; }
 .status-pill { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 30px; color: #258c78; background: #e4f9f3; font-size: 11px; font-weight: 800; }
 .status-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+.status-pill--loading { color: #9b7726; background: #fff6d9; }
+.status-pill--loading i { background: #e6ad39; }
+.status-pill--offline { color: #a55e56; background: #fff0ef; }
+.status-pill--offline i { background: var(--red); }
+.status-pill--setup-required { color: #9b7726; background: #fff6d9; }
+.status-pill--setup-required i { background: #e6ad39; }
 .profiles-intro { position: relative; padding: 54px 4px 20px; }
 .profiles-intro__star { position: absolute; top: 28px; right: 10px; color: #f5b74e; transform: rotate(15deg); }
 .profiles-intro h1, .onboarding h1 { margin: 0; color: var(--navy); font-size: 32px; letter-spacing: -1px; }

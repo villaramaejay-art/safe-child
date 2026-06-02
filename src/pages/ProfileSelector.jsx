@@ -3,7 +3,19 @@ import KidIcon from '../components/KidIcon';
 import boyFrontImg from '../assets/boy_front.jpg';
 import girlFrontImg from '../assets/girl_front.jpg';
 
-export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, onEdit }) {
+const cloudStatuses = {
+  synced: { label: 'Cloud synced' },
+  loading: { label: 'Connecting' },
+  'setup-required': {
+    label: 'Enable cloud sync',
+    title: 'Enable Anonymous Sign-Ins in the Supabase dashboard to sync profiles.',
+  },
+  offline: { label: 'Saved offline' },
+};
+
+export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, onEdit, cloudStatus }) {
+  const status = cloudStatuses[cloudStatus] || cloudStatuses.offline;
+
   const handleDelete = (event, id) => {
     event.stopPropagation();
     if (window.confirm('Delete this child profile?')) onDelete(id);
@@ -16,7 +28,9 @@ export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, o
           <span className="brand__mark"><KidIcon name="heart" size={16} /></span>
           <span>SafeChild</span>
         </div>
-        <span className="status-pill"><i /> Ready to help</span>
+        <span className={`status-pill status-pill--${cloudStatus}`} title={status.title}>
+          <i /> {status.label}
+        </span>
       </header>
 
       <div className="profiles-intro">
