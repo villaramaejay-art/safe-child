@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import KidIcon from '../components/KidIcon';
 import { BODY_PARTS_LEFT, BODY_PARTS_RIGHT } from '../data/constants';
 import boyFrontImg from '../assets/boy_front.jpg';
@@ -36,25 +36,9 @@ const bodyPartIcons = {
 
 export default function Dashboard({ profile, triggerAction, setShowResponderCard, goBack }) {
   const [viewMode, setViewMode] = useState('front');
-  const [selectedSpot, setSelectedSpot] = useState(null);
-  const bodyTapTimer = useRef(null);
   const images = profile.bodyType === 'Girl'
     ? { front: girlFrontImg, back: girlBackImg }
     : { front: boyFrontImg, back: boyBackImg };
-
-  useEffect(() => () => clearTimeout(bodyTapTimer.current), []);
-
-  const selectBodyPart = (part, spotId) => {
-    clearTimeout(bodyTapTimer.current);
-    setSelectedSpot({ id: spotId, part });
-    bodyTapTimer.current = setTimeout(() => triggerAction('pain', part), 320);
-  };
-
-  const toggleView = () => {
-    clearTimeout(bodyTapTimer.current);
-    setSelectedSpot(null);
-    setViewMode(viewMode === 'front' ? 'back' : 'front');
-  };
 
   return (
     <section className="dashboard">
@@ -90,21 +74,10 @@ export default function Dashboard({ profile, triggerAction, setShowResponderCard
           <div className="body-figure">
             <img src={images[viewMode]} alt={`${profile.bodyType} ${viewMode} body view`} />
             {hitboxes[viewMode].map(([part, className], index) => (
-              <button
-                className={`${className}${selectedSpot?.id === `${part}-${index}` ? ' hitbox--selected' : ''}`}
-                key={`${part}-${index}`}
-                onClick={() => selectBodyPart(part, `${part}-${index}`)}
-                aria-label={`Tap ${part}`}
-                aria-pressed={selectedSpot?.id === `${part}-${index}`}
-              >
-                <span className="hitbox__marker"><KidIcon name="target" size={18} /></span>
-              </button>
+              <button className={className} key={`${part}-${index}`} onClick={() => triggerAction('pain', part)} aria-label={`Select ${part}`} />
             ))}
           </div>
-          <div className={`body-selection${selectedSpot ? ' body-selection--visible' : ''}`} aria-live="polite">
-            {selectedSpot ? `${selectedSpot.part} selected` : 'Tap a spot'}
-          </div>
-          <button className="rotate-button" onClick={toggleView}>
+          <button className="rotate-button" onClick={() => setViewMode(viewMode === 'front' ? 'back' : 'front')}>
             <KidIcon name="rotate" size={16} /> Show {viewMode === 'front' ? 'back' : 'front'}
           </button>
         </div>
