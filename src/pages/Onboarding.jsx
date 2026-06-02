@@ -108,7 +108,7 @@ export default function Onboarding({
 
       <footer className="onboarding__footer">
         <button className="button button--primary" onClick={handleNext}>
-          {step < steps.length ? 'Continue' : isEditing ? 'Save changes' : 'Finish setup'} <span aria-hidden="true">&rarr;</span>
+          {step < steps.length ? 'Continue' : isEditing ? 'Save changes' : 'Finish setup'} <KidIcon name={step < steps.length ? 'arrow' : 'check'} size={19} />
         </button>
       </footer>
     </section>

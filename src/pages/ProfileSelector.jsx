@@ -53,8 +53,8 @@ export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, o
               <button className="open-profile" onClick={() => onSelect(profile.id)}>Open my board <KidIcon name="arrow" size={14} /></button>
             </div>
             <div className="profile-actions">
-              <button aria-label={`Edit ${profile.name}`} onClick={(event) => { event.stopPropagation(); onEdit(profile.id); }}>Edit</button>
-              <button className="profile-actions__delete" aria-label={`Delete ${profile.name}`} onClick={(event) => handleDelete(event, profile.id)}>Delete</button>
+              <button aria-label={`Edit ${profile.name}`} title="Edit profile" onClick={(event) => { event.stopPropagation(); onEdit(profile.id); }}><KidIcon name="edit" size={16} /></button>
+              <button className="profile-actions__delete" aria-label={`Delete ${profile.name}`} title="Delete profile" onClick={(event) => handleDelete(event, profile.id)}><KidIcon name="trash" size={16} /></button>
             </div>
           </article>
         ))}

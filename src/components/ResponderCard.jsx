@@ -1,5 +1,6 @@
 import React from 'react';
 import { getResponderGuidance } from '../data/responderGuidance';
+import KidIcon from './KidIcon';
 
 function Detail({ label, value }) {
   return <div className="responder-detail"><span>{label}</span><strong>{value || 'Not specified'}</strong></div>;
@@ -19,7 +20,7 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
             <h2>{profile.name || 'Child'}</h2>
             <span>{profile.age} <i>&middot;</i> {profile.disability}</span>
           </div>
-          <button className="close-button" onClick={() => setShowResponderCard(false)} aria-label="Close child ID">&times;</button>
+          <button className="close-button" onClick={() => setShowResponderCard(false)} aria-label="Close child ID"><KidIcon name="close" size={19} /></button>
         </header>
 
         <div className="responder-alert">
@@ -58,7 +59,7 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
 
         <div className="guardian-contact">
           <div><span>Guardian phone</span><strong>{profile.guardianPhone || 'Not specified'}</strong></div>
-          <button onClick={() => triggerAction('call')}>Call now</button>
+          <button onClick={() => triggerAction('call')}><KidIcon name="phone" size={16} /> Call now</button>
         </div>
         <p className="guidance-note">Use the child's care plan and guardian instructions when available. For urgent medical needs, contact emergency services.</p>
       </section>

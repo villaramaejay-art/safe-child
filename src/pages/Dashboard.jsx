@@ -20,6 +20,14 @@ const hitboxes = {
 };
 
 const colors = ['pink', 'blue', 'yellow', 'purple', 'green'];
+const bodyPartIcons = {
+  Head: 'head',
+  Chest: 'chest',
+  Stomach: 'tummy',
+  Arm: 'arm',
+  Leg: 'leg',
+  Back: 'backBody',
+};
 
 export default function Dashboard({ profile, triggerAction, setShowResponderCard, goBack }) {
   const [viewMode, setViewMode] = useState('front');
@@ -50,7 +58,7 @@ export default function Dashboard({ profile, triggerAction, setShowResponderCard
         <div className="body-part-list body-part-list--left">
           {BODY_PARTS_LEFT.map((part, index) => (
             <button className={`body-choice body-choice--${colors[index]}`} key={part} onClick={() => triggerAction('pain', part)}>
-              <span>{part.charAt(0)}</span><strong>{part}</strong>
+              <span><KidIcon name={bodyPartIcons[part]} size={19} /></span><strong>{part}</strong>
             </button>
           ))}
         </div>
@@ -72,7 +80,7 @@ export default function Dashboard({ profile, triggerAction, setShowResponderCard
         <div className="body-part-list body-part-list--right">
           {BODY_PARTS_RIGHT.map((part, index) => (
             <button className={`body-choice body-choice--${colors[(index + 2) % colors.length]}`} key={part} onClick={() => triggerAction('pain', part)}>
-              <span>{part.charAt(0)}</span><strong>{part}</strong>
+              <span><KidIcon name={bodyPartIcons[part]} size={19} /></span><strong>{part}</strong>
             </button>
           ))}
         </div>

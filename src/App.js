@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import Onboarding from './pages/Onboarding';
 import ProfileSelector from './pages/ProfileSelector';
 import ResponderCard from './components/ResponderCard';
+import KidIcon from './components/KidIcon';
 import {
   deleteCloudProfile,
   loadCloudProfiles,
@@ -231,7 +232,7 @@ export default function App() {
           <div className="alert-overlay__icon" aria-hidden="true">!</div>
           <p className="eyebrow">Please help</p>
           <h1>{overlay.message}</h1>
-          <button className="button button--light" onClick={closeOverlay}>I understand</button>
+          <button className="button button--light" onClick={closeOverlay}><KidIcon name="check" size={20} /> I understand</button>
         </section>
       )}
 
@@ -245,9 +246,9 @@ export default function App() {
           </div>
           <div className="call-screen__actions">
             <button className="start-call-button" onClick={callGuardian} disabled={!currentProfile.guardianPhone}>
-              Call guardian now
+              <KidIcon name="phone" size={20} /> Call guardian now
             </button>
-            <button className="cancel-call-button" onClick={closeCallScreen}>Cancel</button>
+            <button className="cancel-call-button" onClick={closeCallScreen}><KidIcon name="close" size={18} /> Cancel</button>
           </div>
         </section>
       )}
