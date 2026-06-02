@@ -66,7 +66,6 @@ const communicationCards = [
   { icon: 'water', label: { en: 'Water please', tl: 'Tubig po' }, en: 'I need water, please.', tl: 'Kailangan ko po ng tubig.' },
   { icon: 'quiet', label: { en: 'Quiet place', tl: 'Tahimik na lugar' }, en: 'I need a quiet place, please.', tl: 'Kailangan ko po ng tahimik na lugar.' },
   { icon: 'chat', label: { en: "I can't speak", tl: 'Hindi ako makapagsalita' }, en: 'I cannot speak. Please use simple words and give me time.', tl: 'Hindi ako makapagsalita. Gumamit ng simpleng salita at bigyan ako ng oras.' },
-  { icon: 'phone', label: { en: 'Call guardian', tl: 'Tawagan guardian' }, en: 'Please call my guardian.', tl: 'Pakiusap, tawagan ang guardian ko.' },
 ];
 
 export default function Dashboard({ profile, triggerAction, setShowResponderCard, goBack, preferences, updatePreference }) {
