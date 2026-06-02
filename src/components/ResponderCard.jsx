@@ -20,6 +20,8 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
     `Guardian: ${profile.guardianName || 'Not specified'} ${profile.guardianPhone || ''}`,
     profile.secondaryGuardianName ? `Backup contact: ${profile.secondaryGuardianName} ${profile.secondaryGuardianPhone || ''}` : '',
   ].filter(Boolean).join('\n');
+  const approachNote = profile.avoidNotes || guidance.condition[0];
+  const calmNote = profile.calmingNotes || guidance.behavior;
 
   return (
     <div className="sheet-backdrop" onClick={() => setShowResponderCard(false)}>
@@ -91,6 +93,51 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
           <button onClick={() => triggerAction('call')}><KidIcon name="phone" size={16} /> Call now</button>
         </div>
         <p className="guidance-note">Use the child's care plan and guardian instructions when available. For urgent medical needs, contact emergency services.</p>
+
+        <div className="wallet-print" aria-hidden="true">
+          <p className="wallet-print__note">Wallet card: print double-sided, flip on long edge, then cut along the border.</p>
+          <article className="wallet-card wallet-card--front">
+            <header className="wallet-card__header">
+              <strong>SafeChild</strong>
+              <span>Emergency ID</span>
+            </header>
+            <div className="wallet-card__identity">
+              {profile.photoData
+                ? <img src={profile.photoData} alt="" />
+                : <div className="wallet-card__initial">{(profile.name || 'C').charAt(0)}</div>}
+              <div>
+                <h1>{profile.name || 'Child'}</h1>
+                <p>{profile.age} <i>&middot;</i> {profile.disability}</p>
+              </div>
+            </div>
+            <div className={`wallet-card__allergy${profile.allergies ? ' wallet-card__allergy--danger' : ''}`}>
+              <strong>Allergies</strong>
+              <span>{profile.allergies || 'None specified'}</span>
+            </div>
+            <div className="wallet-card__contacts">
+              <div><span>Guardian</span><strong>{profile.guardianName || 'Not specified'}</strong><b>{profile.guardianPhone || 'No phone'}</b></div>
+              {profile.secondaryGuardianName && <div><span>Backup</span><strong>{profile.secondaryGuardianName}</strong><b>{profile.secondaryGuardianPhone || 'No phone'}</b></div>}
+            </div>
+            <small>Updated {updatedDate}</small>
+          </article>
+
+          <article className="wallet-card wallet-card--back">
+            <header className="wallet-card__header">
+              <strong>Responder Notes</strong>
+              <span>SafeChild</span>
+            </header>
+            <div className="wallet-card__back-grid">
+              <QRCodeSVG value={emergencyPayload} size={112} level="M" marginSize={1} />
+              <div className="wallet-card__notes">
+                <p><strong>Communication</strong>{profile.communication || 'Not specified'}</p>
+                <p><strong>Mobility</strong>{profile.mobility || 'Not specified'}</p>
+                <p><strong>Approach calmly</strong>{approachNote}</p>
+                <p><strong>Helps this child</strong>{calmNote}</p>
+              </div>
+            </div>
+            <footer>Scan for emergency details. For urgent danger, contact emergency services.</footer>
+          </article>
+        </div>
       </section>
     </div>
   );
