@@ -25,7 +25,12 @@ const bodyPartIcons = {
   Chest: 'chest',
   Stomach: 'tummy',
   Arm: 'arm',
+  Hand: 'hand',
   Leg: 'leg',
+  Eye: 'eye',
+  Ear: 'ear',
+  Knee: 'knee',
+  Toe: 'toe',
   Back: 'backBody',
 };
 
