@@ -50,7 +50,7 @@ export default function Dashboard({ profile, triggerAction, setShowResponderCard
         <div className="prompt-icon"><KidIcon name="heart" size={24} /></div>
         <div>
           <h2>Where does it hurt?</h2>
-          <p>Tap the picture or a body par.</p>
+          <p>Tap the picture or a body part.</p>
         </div>
       </div>
 
