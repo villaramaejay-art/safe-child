@@ -8,6 +8,7 @@ import ResponderCard from './components/ResponderCard';
 import KidIcon from './components/KidIcon';
 import PrivacySettings from './components/PrivacySettings';
 import { hasDevicePin, verifyDevicePin } from './data/deviceSecurity';
+import { getBodyPartIcon } from './data/bodyPartIcons';
 import {
   deleteAllCloudProfiles,
   deleteCloudProfile,
@@ -213,10 +214,10 @@ export default function App() {
     }
 
     const actions = {
-      pain: { message: isTagalog ? `${childName}: Masakit ang ${detail} ko.` : `${childName} says: My ${detail} hurts.`, tone: 'pain' },
-      hurt: { message: isTagalog ? `${childName} ay nasaktan at kailangan ng tulong agad.` : `${childName} is hurt and needs help immediately.`, tone: 'hurt' },
-      lost: { message: isTagalog ? `Nawawala si ${childName}. Tulungan siyang mahanap ang guardian niya.` : `${childName} is lost and needs help finding their guardian.`, tone: 'lost' },
-      communication: { message: detail[preferences.language] || detail.en, tone: 'message' },
+      pain: { message: isTagalog ? `${childName}: Masakit ang ${detail} ko.` : `${childName} says: My ${detail} hurts.`, tone: 'pain', icon: getBodyPartIcon(detail) },
+      hurt: { message: isTagalog ? `${childName} ay nasaktan at kailangan ng tulong agad.` : `${childName} is hurt and needs help immediately.`, tone: 'hurt', icon: 'sad' },
+      lost: { message: isTagalog ? `Nawawala si ${childName}. Tulungan siyang mahanap ang guardian niya.` : `${childName} is lost and needs help finding their guardian.`, tone: 'lost', icon: 'location' },
+      communication: { message: detail[preferences.language] || detail.en, tone: 'message', icon: detail.icon || 'chat' },
     };
     const action = actions[type];
     if (!action) return;
@@ -319,7 +320,7 @@ export default function App() {
 
       {overlay && !isCalling && (
         <section className={`alert-overlay alert-overlay--${overlay.tone}`} aria-live="assertive">
-          <div className="alert-overlay__icon" aria-hidden="true">!</div>
+          <div className="alert-overlay__icon" aria-hidden="true"><KidIcon name={overlay.icon || 'info'} size={42} /></div>
           <p className="eyebrow">Please help</p>
           <h1>{overlay.message}</h1>
           <button className="button button--light" onClick={closeOverlay}><KidIcon name="check" size={20} /> I understand</button>

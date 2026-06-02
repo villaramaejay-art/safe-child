@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import KidIcon from '../components/KidIcon';
 import { BODY_PARTS_LEFT, BODY_PARTS_RIGHT } from '../data/constants';
+import { getBodyPartIcon } from '../data/bodyPartIcons';
 import boyFrontImg from '../assets/boy_front.jpg';
 import boyBackImg from '../assets/boy_back.jpg';
 import girlFrontImg from '../assets/girl_front.jpg';
@@ -29,20 +30,6 @@ const hitboxes = {
 };
 
 const colors = ['pink', 'blue', 'yellow', 'purple', 'green'];
-const bodyPartIcons = {
-  Head: 'head',
-  Chest: 'chest',
-  Stomach: 'tummy',
-  Arm: 'arm',
-  Hand: 'hand',
-  Leg: 'leg',
-  Eye: 'eye',
-  Ear: 'ear',
-  Knee: 'knee',
-  Toe: 'toe',
-  Back: 'backBody',
-};
-
 const copy = {
   en: {
     greeting: 'Hello,',
@@ -120,7 +107,7 @@ export default function Dashboard({ profile, triggerAction, setShowResponderCard
         <div className="body-part-list body-part-list--left">
           {BODY_PARTS_LEFT.map((part, index) => (
             <button className={`body-choice body-choice--${colors[index]}`} key={part} onClick={() => triggerAction('pain', part)}>
-              <span><KidIcon name={bodyPartIcons[part]} size={19} /></span><strong>{part}</strong>
+              <span><KidIcon name={getBodyPartIcon(part)} size={19} /></span><strong>{part}</strong>
             </button>
           ))}
         </div>
@@ -142,7 +129,7 @@ export default function Dashboard({ profile, triggerAction, setShowResponderCard
         <div className="body-part-list body-part-list--right">
           {BODY_PARTS_RIGHT.map((part, index) => (
             <button className={`body-choice body-choice--${colors[(index + 2) % colors.length]}`} key={part} onClick={() => triggerAction('pain', part)}>
-              <span><KidIcon name={bodyPartIcons[part]} size={19} /></span><strong>{part}</strong>
+              <span><KidIcon name={getBodyPartIcon(part)} size={19} /></span><strong>{part}</strong>
             </button>
           ))}
         </div>
