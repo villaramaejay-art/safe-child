@@ -9,23 +9,23 @@ import girlBackImg from '../assets/girl_back.jpg';
 
 const hitboxes = {
   front: [
-    ['Head', 'hitbox hitbox--head'], ['Eye', 'hitbox hitbox--eye-left'],
-    ['Eye', 'hitbox hitbox--eye-right'], ['Ear', 'hitbox hitbox--ear-left'],
-    ['Ear', 'hitbox hitbox--ear-right'], ['Chest', 'hitbox hitbox--chest'],
-    ['Stomach', 'hitbox hitbox--stomach'], ['Arm', 'hitbox hitbox--arm-left'],
-    ['Arm', 'hitbox hitbox--arm-right'], ['Hand', 'hitbox hitbox--hand-left'],
-    ['Hand', 'hitbox hitbox--hand-right'], ['Leg', 'hitbox hitbox--leg-left'],
-    ['Leg', 'hitbox hitbox--leg-right'], ['Knee', 'hitbox hitbox--knee-left'],
-    ['Knee', 'hitbox hitbox--knee-right'], ['Toe', 'hitbox hitbox--toe-left'],
-    ['Toe', 'hitbox hitbox--toe-right'],
+    ['Head', 'hitbox hitbox--head'], ['Right Eye', 'hitbox hitbox--eye-left'],
+    ['Left Eye', 'hitbox hitbox--eye-right'], ['Right Ear', 'hitbox hitbox--ear-left'],
+    ['Left Ear', 'hitbox hitbox--ear-right'], ['Chest', 'hitbox hitbox--chest'],
+    ['Stomach', 'hitbox hitbox--stomach'], ['Right Arm', 'hitbox hitbox--arm-left'],
+    ['Left Arm', 'hitbox hitbox--arm-right'], ['Right Hand', 'hitbox hitbox--hand-left'],
+    ['Left Hand', 'hitbox hitbox--hand-right'], ['Right Leg', 'hitbox hitbox--leg-left'],
+    ['Left Leg', 'hitbox hitbox--leg-right'], ['Right Knee', 'hitbox hitbox--knee-left'],
+    ['Left Knee', 'hitbox hitbox--knee-right'], ['Right Toe', 'hitbox hitbox--toe-left'],
+    ['Left Toe', 'hitbox hitbox--toe-right'],
   ],
   back: [
     ['Back of head', 'hitbox hitbox--head'], ['Back', 'hitbox hitbox--back'],
-    ['Arm', 'hitbox hitbox--arm-left'], ['Arm', 'hitbox hitbox--arm-right'],
-    ['Hand', 'hitbox hitbox--hand-left'], ['Hand', 'hitbox hitbox--hand-right'],
-    ['Leg', 'hitbox hitbox--leg-left'], ['Leg', 'hitbox hitbox--leg-right'],
-    ['Knee', 'hitbox hitbox--knee-left'], ['Knee', 'hitbox hitbox--knee-right'],
-    ['Toe', 'hitbox hitbox--toe-left'], ['Toe', 'hitbox hitbox--toe-right'],
+    ['Left Arm', 'hitbox hitbox--arm-left'], ['Right Arm', 'hitbox hitbox--arm-right'],
+    ['Left Hand', 'hitbox hitbox--hand-left'], ['Right Hand', 'hitbox hitbox--hand-right'],
+    ['Left Leg', 'hitbox hitbox--leg-left'], ['Right Leg', 'hitbox hitbox--leg-right'],
+    ['Left Knee', 'hitbox hitbox--knee-left'], ['Right Knee', 'hitbox hitbox--knee-right'],
+    ['Left Toe', 'hitbox hitbox--toe-left'], ['Right Toe', 'hitbox hitbox--toe-right'],
   ],
 };
 

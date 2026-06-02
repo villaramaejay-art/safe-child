@@ -190,9 +190,10 @@ body { margin: 0; background: #e8f0ff; color: var(--ink); }
 .call-screen h2 { margin: 0; font-size: 31px; }
 .call-screen__content > p:last-child { color: #9fc1cd; }
 .call-screen__actions { display: grid; width: min(100%, 320px); gap: 11px; }
-.start-call-button, .cancel-call-button { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 16px; padding: 16px; font-weight: 800; }
+.start-call-button, .emergency-call-button, .cancel-call-button { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 16px; padding: 16px; font-weight: 800; }
 .start-call-button { color: var(--white); background: var(--teal); box-shadow: 0 8px 18px rgba(67,188,163,.22); }
 .start-call-button:disabled { cursor: not-allowed; opacity: .45; }
+.emergency-call-button { color: #fff; background: #d85561; box-shadow: 0 8px 18px rgba(216,85,97,.22); }
 .cancel-call-button { color: #c7dce5; background: rgba(255,255,255,.1); }
 .sheet-backdrop { display: flex; align-items: flex-end; background: rgba(18,42,59,.45); animation: fade-in .2s; }
 .responder-sheet { width: min(100%,540px); max-height: 90vh; margin: auto auto 0; overflow-y: auto; padding: 11px 18px 22px; border-radius: 25px 25px 0 0; background: var(--white); animation: slide-up .3s ease-out; }
@@ -215,6 +216,7 @@ body { margin: 0; background: #e8f0ff; color: var(--ink); }
 .responder-qr h3 { margin: 0; color: var(--navy); font-size: 14px; }
 .responder-qr p { margin: 4px 0 8px; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .print-button { display: flex; align-items: center; gap: 5px; border: 0; border-radius: 20px; padding: 8px 10px; color: #fff; background: var(--blue); font-size: 11px; font-weight: 800; }
+.qr-privacy-note { display: flex; gap: 6px; align-items: center; margin: 8px 1px 0; color: #9b7726; font-size: 11px; font-weight: 700; line-height: 1.4; }
 .flight-risk { padding: 11px; border-radius: 9px; color: #a53f3a; background: #fff0ef; font-weight: 700; }
 .personal-guidance, .support-guidance { margin-top: 14px; padding: 13px; border-radius: 11px; background: #eef8ff; }
 .personal-guidance { border: 2px solid #b9dff3; background: #f1faff; }

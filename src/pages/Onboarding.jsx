@@ -76,6 +76,10 @@ export default function Onboarding({
       setErrorMessage('Please enter a valid backup contact number.');
       return;
     }
+    if (step === 6 && profile.emergencyPhone && !/^[\d\s()+-]{3,20}$/.test(profile.emergencyPhone.trim())) {
+      setErrorMessage('Please enter a valid local emergency number.');
+      return;
+    }
     if (step === 7 && !profile.consentAccepted) {
       setErrorMessage('Please confirm guardian consent before saving this profile.');
       return;
@@ -112,7 +116,7 @@ export default function Onboarding({
               <Field label="Profile"><Select value={profile.bodyType} onChange={update('bodyType')}>{options.bodyTypes.map((item) => <option key={item}>{item}</option>)}</Select></Field>
             </div>
             <Field label="Profile photo (optional)">
-              <input className="control control--file" type="file" accept="image/*" onChange={uploadPhoto} />
+              <input className="control control--file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={uploadPhoto} />
             </Field>
             {profile.photoData && <div className="photo-preview"><img src={profile.photoData} alt="Selected child profile preview" /><button type="button" className="text-button text-button--danger" onClick={() => handleInputChange('photoData', '')}>Remove photo</button></div>}
           </>}
@@ -132,6 +136,7 @@ export default function Onboarding({
             <Field label="Phone number" required><input className="control" type="tel" value={profile.guardianPhone} onChange={update('guardianPhone')} placeholder="+63 9XX XXX XXXX" /></Field>
             <Field label="Backup contact name"><input className="control" value={profile.secondaryGuardianName || ''} onChange={update('secondaryGuardianName')} placeholder="Optional second trusted adult" /></Field>
             <Field label="Backup contact phone"><input className="control" type="tel" value={profile.secondaryGuardianPhone || ''} onChange={update('secondaryGuardianPhone')} placeholder="+63 9XX XXX XXXX" /></Field>
+            <Field label="Local emergency number"><input className="control" type="tel" value={profile.emergencyPhone || ''} onChange={update('emergencyPhone')} placeholder="Optional, e.g. 911" /></Field>
           </>}
           {step === 7 && <>
             <div className="privacy-consent">

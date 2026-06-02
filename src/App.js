@@ -34,7 +34,9 @@ const EMPTY_PROFILE = {
   guardianPhone: '',
   secondaryGuardianName: '',
   secondaryGuardianPhone: '',
+  emergencyPhone: '',
   photoData: '',
+  photoPath: '',
   consentAccepted: false,
 };
 
@@ -237,8 +239,8 @@ export default function App() {
     setIsCalling(false);
   };
 
-  const callGuardian = () => {
-    const phoneNumber = currentProfile.guardianPhone?.replace(/[^\d+*#]/g, '');
+  const callPhoneNumber = (number) => {
+    const phoneNumber = number?.replace(/[^\d+*#]/g, '');
     if (!phoneNumber) return;
     window.location.href = `tel:${phoneNumber}`;
   };
@@ -331,14 +333,19 @@ export default function App() {
         <section className="call-screen" aria-live="polite">
           <div className="call-screen__content">
             <div className="call-avatar" aria-hidden="true">{(currentProfile.guardianName || 'G').charAt(0)}</div>
-            <p className="call-status">Emergency contact</p>
-            <h2>{currentProfile.guardianName || 'Guardian'}</h2>
-            <p>{currentProfile.guardianPhone || 'Phone number unavailable'}</p>
+            <p className="call-status">Confirm emergency call</p>
+            <h2>Who do you want to call?</h2>
+            <p>Choose one contact below. The call starts only after you tap a button.</p>
           </div>
           <div className="call-screen__actions">
-            <button className="start-call-button" onClick={callGuardian} disabled={!currentProfile.guardianPhone}>
-              <KidIcon name="phone" size={20} /> Call guardian now
+            <button className="start-call-button" onClick={() => callPhoneNumber(currentProfile.guardianPhone)} disabled={!currentProfile.guardianPhone}>
+              <KidIcon name="phone" size={20} /> Call guardian: {currentProfile.guardianName || 'Guardian'}
             </button>
+            {currentProfile.emergencyPhone && (
+              <button className="emergency-call-button" onClick={() => callPhoneNumber(currentProfile.emergencyPhone)}>
+                <KidIcon name="phone" size={20} /> Call emergency: {currentProfile.emergencyPhone}
+              </button>
+            )}
             <button className="cancel-call-button" onClick={closeCallScreen}><KidIcon name="close" size={18} /> Cancel</button>
           </div>
         </section>

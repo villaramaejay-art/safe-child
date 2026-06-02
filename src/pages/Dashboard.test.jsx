@@ -17,10 +17,14 @@ const preferences = {
 test('offers detailed clickable body regions', () => {
   render(<Dashboard profile={profile} triggerAction={jest.fn()} setShowResponderCard={jest.fn()} goBack={jest.fn()} preferences={preferences} updatePreference={jest.fn()} />);
 
-  expect(screen.getAllByRole('button', { name: 'Select Eye' })).toHaveLength(2);
-  expect(screen.getAllByRole('button', { name: 'Select Hand' })).toHaveLength(2);
-  expect(screen.getAllByRole('button', { name: 'Select Knee' })).toHaveLength(2);
-  expect(screen.getAllByRole('button', { name: 'Select Toe' })).toHaveLength(2);
+  expect(screen.getByRole('button', { name: 'Select Left Eye' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Right Eye' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Left Hand' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Right Hand' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Left Knee' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Right Knee' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Left Toe' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Select Right Toe' })).toBeInTheDocument();
 });
 
 test('sends communication card messages through the emergency action flow', () => {
@@ -31,4 +35,12 @@ test('sends communication card messages through the emergency action flow', () =
   expect(triggerAction).toHaveBeenCalledWith('communication', expect.objectContaining({
     en: 'I need a quiet place, please.',
   }));
+});
+
+test('reports the selected anatomical side from the body image', () => {
+  const triggerAction = jest.fn();
+  render(<Dashboard profile={profile} triggerAction={triggerAction} setShowResponderCard={jest.fn()} goBack={jest.fn()} preferences={preferences} updatePreference={jest.fn()} />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Select Left Hand' }));
+  expect(triggerAction).toHaveBeenCalledWith('pain', 'Left Hand');
 });

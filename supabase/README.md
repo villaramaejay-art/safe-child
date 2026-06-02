@@ -14,7 +14,12 @@ a secret key or service-role key to the React environment file.
 
 Run `setup.sql` again after pulling SafeChild updates. The script is safe to
 repeat and adds any new profile fields, including photo, backup contact,
-consent, and last-updated support.
+consent, local emergency number, and last-updated support. It also creates the
+private `child-profile-photos` Storage bucket and its device-owner policies.
+
+Child photos are uploaded to Supabase Storage. The profile table stores only a
+private Storage path, not the base64 image. The app uses a time-limited signed
+URL when it needs to display a cloud photo.
 
 ## Local environment
 

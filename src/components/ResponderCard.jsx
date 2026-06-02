@@ -7,21 +7,28 @@ function Detail({ label, value }) {
   return <div className="responder-detail"><span>{label}</span><strong>{value || 'Not specified'}</strong></div>;
 }
 
+export const buildEmergencyPayload = (profile, approachNote, calmNote) => [
+  'SafeChild Emergency ID',
+  `Child: ${profile.name || 'Not specified'}`,
+  `Guardian phone: ${profile.guardianPhone || 'Not specified'}`,
+  `Allergies: ${profile.allergies || 'None specified'}`,
+  `Approach: ${approachNote}`,
+  `Helps: ${calmNote}`,
+].join('\n');
+
 export default function ResponderCard({ showResponderCard, setShowResponderCard, profile, triggerAction }) {
   if (!showResponderCard) return null;
   const guidance = getResponderGuidance(profile);
   const updatedDate = profile.updatedAt ? new Date(profile.updatedAt).toLocaleDateString() : 'Not recorded';
-  const emergencyPayload = [
-    'SafeChild Emergency ID',
-    `Child: ${profile.name || 'Not specified'}`,
-    `Age: ${profile.age || 'Not specified'}`,
-    `Condition: ${profile.disability || 'Not specified'}`,
-    `Allergies: ${profile.allergies || 'None specified'}`,
-    `Guardian: ${profile.guardianName || 'Not specified'} ${profile.guardianPhone || ''}`,
-    profile.secondaryGuardianName ? `Backup contact: ${profile.secondaryGuardianName} ${profile.secondaryGuardianPhone || ''}` : '',
-  ].filter(Boolean).join('\n');
   const approachNote = profile.avoidNotes || guidance.condition[0];
   const calmNote = profile.calmingNotes || guidance.behavior;
+  const emergencyPayload = buildEmergencyPayload(profile, approachNote, calmNote);
+  const printWalletCard = () => {
+    const approved = window.confirm(
+      'This wallet card contains private child information: name, guardian phone, allergies, and support notes. Print only if the guardian approves and keep the card secure.',
+    );
+    if (approved) window.print();
+  };
 
   return (
     <div className="sheet-backdrop" onClick={() => setShowResponderCard(false)}>
@@ -55,10 +62,11 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
           <QRCodeSVG value={emergencyPayload} size={104} level="M" marginSize={1} />
           <div>
             <h3>Scan emergency ID</h3>
-            <p>QR includes the essential responder details shown on this card.</p>
-            <button className="print-button" onClick={() => window.print()}><KidIcon name="print" size={16} /> Print child ID</button>
+            <p>QR is limited to the child's name, guardian phone, allergies, and essential support notes.</p>
+            <button className="print-button" onClick={printWalletCard}><KidIcon name="print" size={16} /> Print child ID</button>
           </div>
         </div>
+        <p className="qr-privacy-note"><KidIcon name="lock" size={14} /> Private information: print only with guardian approval and keep the wallet card secure.</p>
 
         {(profile.calmingNotes || profile.avoidNotes) && (
           <div className="personal-guidance">
