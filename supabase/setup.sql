@@ -20,6 +20,12 @@ create table if not exists public.child_profiles (
   updated_at timestamptz not null default now()
 );
 
+-- Safe to run again when upgrading an existing SafeChild table.
+alter table public.child_profiles add column if not exists photo_data text not null default '';
+alter table public.child_profiles add column if not exists secondary_guardian_name text not null default '';
+alter table public.child_profiles add column if not exists secondary_guardian_phone text not null default '';
+alter table public.child_profiles add column if not exists consent_accepted boolean not null default false;
+
 alter table public.child_profiles enable row level security;
 
 drop policy if exists "Device owners can view child profiles" on public.child_profiles;

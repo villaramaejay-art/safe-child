@@ -2,7 +2,7 @@ import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 const LOCAL_STORAGE_KEY = 'safechild_profiles';
 
-const toDatabaseProfile = (profile, ownerId) => ({
+const toDatabaseProfile = (profile, ownerId, includeExtendedFields = true) => ({
   id: profile.id,
   owner_id: ownerId,
   name: profile.name,
@@ -17,6 +17,13 @@ const toDatabaseProfile = (profile, ownerId) => ({
   allergies: profile.allergies || '',
   guardian_name: profile.guardianName,
   guardian_phone: profile.guardianPhone,
+  ...(includeExtendedFields && {
+    photo_data: profile.photoData || '',
+    secondary_guardian_name: profile.secondaryGuardianName || '',
+    secondary_guardian_phone: profile.secondaryGuardianPhone || '',
+    consent_accepted: Boolean(profile.consentAccepted),
+    updated_at: profile.updatedAt || new Date().toISOString(),
+  }),
 });
 
 const fromDatabaseProfile = (profile) => ({
@@ -33,6 +40,11 @@ const fromDatabaseProfile = (profile) => ({
   allergies: profile.allergies || '',
   guardianName: profile.guardian_name,
   guardianPhone: profile.guardian_phone,
+  photoData: profile.photo_data || '',
+  secondaryGuardianName: profile.secondary_guardian_name || '',
+  secondaryGuardianPhone: profile.secondary_guardian_phone || '',
+  consentAccepted: Boolean(profile.consent_accepted),
+  updatedAt: profile.updated_at || profile.created_at || '',
 });
 
 export const loadLocalProfiles = () => {
@@ -73,9 +85,14 @@ export const loadCloudProfiles = async () => {
 export const saveCloudProfile = async (profile) => {
   if (!isSupabaseConfigured) return;
   const ownerId = await getOwnerId();
-  const { error } = await supabase
+  let { error } = await supabase
     .from('child_profiles')
     .upsert(toDatabaseProfile(profile, ownerId));
+  if (error?.code === 'PGRST204') {
+    ({ error } = await supabase
+      .from('child_profiles')
+      .upsert(toDatabaseProfile(profile, ownerId, false)));
+  }
   if (error) throw error;
 };
 
@@ -92,8 +109,23 @@ export const deleteCloudProfile = async (profileId) => {
 export const syncLocalProfiles = async (profiles) => {
   if (!isSupabaseConfigured || profiles.length === 0) return;
   const ownerId = await getOwnerId();
-  const { error } = await supabase
+  let { error } = await supabase
     .from('child_profiles')
     .upsert(profiles.map((profile) => toDatabaseProfile(profile, ownerId)));
+  if (error?.code === 'PGRST204') {
+    ({ error } = await supabase
+      .from('child_profiles')
+      .upsert(profiles.map((profile) => toDatabaseProfile(profile, ownerId, false))));
+  }
+  if (error) throw error;
+};
+
+export const deleteAllCloudProfiles = async () => {
+  if (!isSupabaseConfigured) return;
+  const ownerId = await getOwnerId();
+  const { error } = await supabase
+    .from('child_profiles')
+    .delete()
+    .eq('owner_id', ownerId);
   if (error) throw error;
 };

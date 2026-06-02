@@ -28,6 +28,18 @@ const paths = {
   trash: <><path d="M6.5 8h11M9 8V5.5h6V8m1.5 0-.7 11h-7.6L7.5 8m3 3v5m3-5v5" /></>,
   check: <path d="m6 12.5 4 4 8-9" />,
   close: <path d="m7 7 10 10M17 7 7 17" />,
+  lock: <><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" /></>,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="M12 3v2m0 14v2M3 12h2m14 0h2m-3.4-6.4-1.4 1.4M7 17l-1.4 1.4m0-12.8L7 7m10 10 1.4 1.4" /></>,
+  download: <><path d="M12 4v10m-4-4 4 4 4-4M5 19h14" /></>,
+  print: <><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" /><path d="M7 14h10v6H7z" /></>,
+  speaker: <><path d="M5 10v4h3l4 3V7l-4 3H5Zm10-1.5a5 5 0 0 1 0 7m2-9.5a8 8 0 0 1 0 12" /></>,
+  speakerOff: <><path d="m4 4 16 16M5 10v4h3l4 3v-5m0-5-4 3H6m9-1.5a5 5 0 0 1 1.2 4.8M17 6a8 8 0 0 1 1.5 9" /></>,
+  water: <path d="M12 3s5 5.3 5 9a5 5 0 0 1-10 0c0-3.7 5-9 5-9Z" />,
+  quiet: <><path d="M5 9v6m4-8v10m4-8v6m4-4v2" /></>,
+  scared: <><circle cx="12" cy="12" r="8" /><path d="M9 10h.1m5.9 0h.1M10 15c1-1 3-1 4 0" /></>,
+  chat: <><path d="M5 5h14v11H9l-4 3V5Z" /><path d="M8.5 9h7m-7 3h5" /></>,
+  textSize: <><path d="M4 6h10M9 6v12m6-7h5m-2.5 0v7" /></>,
+  contrast: <><circle cx="12" cy="12" r="8" /><path d="M12 4v16a8 8 0 0 0 0-16Z" /></>,
 };
 
 export default function KidIcon({ name, size = 24, className = '' }) {

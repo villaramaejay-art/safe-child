@@ -1,4 +1,5 @@
 import React from 'react';
+import { QRCodeSVG } from 'qrcode.react';
 import { getResponderGuidance } from '../data/responderGuidance';
 import KidIcon from './KidIcon';
 
@@ -9,16 +10,29 @@ function Detail({ label, value }) {
 export default function ResponderCard({ showResponderCard, setShowResponderCard, profile, triggerAction }) {
   if (!showResponderCard) return null;
   const guidance = getResponderGuidance(profile);
+  const updatedDate = profile.updatedAt ? new Date(profile.updatedAt).toLocaleDateString() : 'Not recorded';
+  const emergencyPayload = [
+    'SafeChild Emergency ID',
+    `Child: ${profile.name || 'Not specified'}`,
+    `Age: ${profile.age || 'Not specified'}`,
+    `Condition: ${profile.disability || 'Not specified'}`,
+    `Allergies: ${profile.allergies || 'None specified'}`,
+    `Guardian: ${profile.guardianName || 'Not specified'} ${profile.guardianPhone || ''}`,
+    profile.secondaryGuardianName ? `Backup contact: ${profile.secondaryGuardianName} ${profile.secondaryGuardianPhone || ''}` : '',
+  ].filter(Boolean).join('\n');
 
   return (
     <div className="sheet-backdrop" onClick={() => setShowResponderCard(false)}>
       <section className="responder-sheet" onClick={(event) => event.stopPropagation()} aria-modal="true" role="dialog" aria-label="Emergency child ID">
         <div className="sheet-handle" />
         <header className="responder-header">
-          <div>
+          <div className="responder-header__identity">
+            {profile.photoData && <img className="responder-photo" src={profile.photoData} alt={`${profile.name || 'Child'} profile`} />}
+            <div>
             <p className="eyebrow">Emergency child ID</p>
             <h2>{profile.name || 'Child'}</h2>
             <span>{profile.age} <i>&middot;</i> {profile.disability}</span>
+            </div>
           </div>
           <button className="close-button" onClick={() => setShowResponderCard(false)} aria-label="Close child ID"><KidIcon name="close" size={19} /></button>
         </header>
@@ -34,6 +48,15 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
             <p>Do not give food or medication without checking with the guardian.</p>
           </div>
         )}
+
+        <div className="responder-qr">
+          <QRCodeSVG value={emergencyPayload} size={104} level="M" marginSize={1} />
+          <div>
+            <h3>Scan emergency ID</h3>
+            <p>QR includes the essential responder details shown on this card.</p>
+            <button className="print-button" onClick={() => window.print()}><KidIcon name="print" size={16} /> Print child ID</button>
+          </div>
+        </div>
 
         {(profile.calmingNotes || profile.avoidNotes) && (
           <div className="personal-guidance">
@@ -55,7 +78,13 @@ export default function ResponderCard({ showResponderCard, setShowResponderCard,
           <Detail label="Mobility" value={profile.mobility} />
           <Detail label="Behavioral note" value={profile.behavioral} />
           <Detail label="Guardian" value={profile.guardianName} />
+          <Detail label="Last updated" value={updatedDate} />
         </div>
+        {profile.secondaryGuardianName && (
+          <div className="guardian-contact guardian-contact--secondary">
+            <div><span>Backup contact</span><strong>{profile.secondaryGuardianName}</strong><small>{profile.secondaryGuardianPhone || 'No phone specified'}</small></div>
+          </div>
+        )}
 
         <div className="guardian-contact">
           <div><span>Guardian phone</span><strong>{profile.guardianPhone || 'Not specified'}</strong></div>

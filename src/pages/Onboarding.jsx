@@ -8,6 +8,7 @@ const steps = [
   { label: 'Behavior', title: 'What helps this child?', subtitle: 'Add personal details so responders know how to keep this child calm and safe.' },
   { label: 'Medical', title: 'Medical information', subtitle: 'Add critical allergy information for responders.' },
   { label: 'Guardian', title: 'Guardian contact', subtitle: 'This contact appears on the child ID and emergency call screen.' },
+  { label: 'Privacy', title: 'Review and protect this profile', subtitle: 'Only save details that responders need during an emergency.' },
 ];
 
 const options = {
@@ -42,6 +43,21 @@ export default function Onboarding({
     setErrorMessage('');
   };
 
+  const uploadPhoto = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 750000) {
+      setErrorMessage('Please choose a photo smaller than 750 KB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      handleInputChange('photoData', reader.result);
+      setErrorMessage('');
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleNext = () => {
     if (step === 1 && !profile.name.trim()) {
       setErrorMessage("Please enter the child's name to continue.");
@@ -49,6 +65,18 @@ export default function Onboarding({
     }
     if (step === 6 && (!profile.guardianName.trim() || !profile.guardianPhone.trim())) {
       setErrorMessage('Please add the guardian name and phone number.');
+      return;
+    }
+    if (step === 6 && !/^\+?[\d\s()-]{7,20}$/.test(profile.guardianPhone.trim())) {
+      setErrorMessage('Please enter a valid guardian phone number.');
+      return;
+    }
+    if (step === 6 && profile.secondaryGuardianPhone && !/^\+?[\d\s()-]{7,20}$/.test(profile.secondaryGuardianPhone.trim())) {
+      setErrorMessage('Please enter a valid backup contact number.');
+      return;
+    }
+    if (step === 7 && !profile.consentAccepted) {
+      setErrorMessage('Please confirm guardian consent before saving this profile.');
       return;
     }
     if (step < steps.length) setStep(step + 1);
@@ -85,6 +113,10 @@ export default function Onboarding({
               <Field label="Age"><Select value={profile.age} onChange={update('age')}>{options.ages.map((item) => <option key={item}>{item}</option>)}</Select></Field>
               <Field label="Profile"><Select value={profile.bodyType} onChange={update('bodyType')}>{options.bodyTypes.map((item) => <option key={item}>{item}</option>)}</Select></Field>
             </div>
+            <Field label="Profile photo (optional)">
+              <input className="control control--file" type="file" accept="image/*" onChange={uploadPhoto} />
+            </Field>
+            {profile.photoData && <div className="photo-preview"><img src={profile.photoData} alt="Selected child profile preview" /><button type="button" className="text-button text-button--danger" onClick={() => handleInputChange('photoData', '')}>Remove photo</button></div>}
           </>}
           {step === 2 && <Field label="Primary condition"><Select value={profile.disability} onChange={update('disability')}>{options.conditions.map((item) => <option key={item}>{item}</option>)}</Select></Field>}
           {step === 3 && <>
@@ -100,6 +132,21 @@ export default function Onboarding({
           {step === 6 && <>
             <Field label="Guardian's name" required><input className="control" value={profile.guardianName} onChange={update('guardianName')} placeholder="Enter full name" /></Field>
             <Field label="Phone number" required><input className="control" type="tel" value={profile.guardianPhone} onChange={update('guardianPhone')} placeholder="+63 9XX XXX XXXX" /></Field>
+            <Field label="Backup contact name"><input className="control" value={profile.secondaryGuardianName || ''} onChange={update('secondaryGuardianName')} placeholder="Optional second trusted adult" /></Field>
+            <Field label="Backup contact phone"><input className="control" type="tel" value={profile.secondaryGuardianPhone || ''} onChange={update('secondaryGuardianPhone')} placeholder="+63 9XX XXX XXXX" /></Field>
+          </>}
+          {step === 7 && <>
+            <div className="privacy-consent">
+              <KidIcon name="lock" size={24} />
+              <div>
+                <strong>Guardian consent</strong>
+                <p>Save only information needed to identify, support, and contact help for this child. Profiles are stored on this device and may sync to your private Supabase project.</p>
+              </div>
+            </div>
+            <label className="consent-check">
+              <input type="checkbox" checked={Boolean(profile.consentAccepted)} onChange={(event) => handleInputChange('consentAccepted', event.target.checked)} />
+              <span>I am the guardian or I have permission to save this emergency profile.</span>
+            </label>
           </>}
         </div>
 

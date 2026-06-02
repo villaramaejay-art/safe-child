@@ -12,6 +12,10 @@ a secret key or service-role key to the React environment file.
 4. Go to `SQL Editor`.
 5. Paste and run [`setup.sql`](./setup.sql).
 
+Run `setup.sql` again after pulling SafeChild updates. The script is safe to
+repeat and adds any new profile fields, including photo, backup contact,
+consent, and last-updated support.
+
 ## Local environment
 
 Create `.env.local` in the project root:

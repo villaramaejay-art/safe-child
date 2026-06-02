@@ -6,7 +6,10 @@ import Onboarding from './pages/Onboarding';
 import ProfileSelector from './pages/ProfileSelector';
 import ResponderCard from './components/ResponderCard';
 import KidIcon from './components/KidIcon';
+import PrivacySettings from './components/PrivacySettings';
+import { hasDevicePin, verifyDevicePin } from './data/deviceSecurity';
 import {
+  deleteAllCloudProfiles,
   deleteCloudProfile,
   loadCloudProfiles,
   loadLocalProfiles,
@@ -28,6 +31,26 @@ const EMPTY_PROFILE = {
   allergies: '',
   guardianName: '',
   guardianPhone: '',
+  secondaryGuardianName: '',
+  secondaryGuardianPhone: '',
+  photoData: '',
+  consentAccepted: false,
+};
+
+const DEFAULT_PREFERENCES = {
+  language: 'en',
+  voiceEnabled: true,
+  largeText: false,
+  highContrast: false,
+  reducedMotion: false,
+};
+
+const loadPreferences = () => {
+  try {
+    return { ...DEFAULT_PREFERENCES, ...JSON.parse(localStorage.getItem('safechild_preferences') || '{}') };
+  } catch {
+    return DEFAULT_PREFERENCES;
+  }
 };
 
 const getCloudErrorStatus = (error) => (
@@ -39,12 +62,17 @@ export default function App() {
   const [step, setStep] = useState(1);
   const [overlay, setOverlay] = useState(null);
   const [showResponderCard, setShowResponderCard] = useState(false);
+  const [showPrivacySettings, setShowPrivacySettings] = useState(false);
   const [isCalling, setIsCalling] = useState(false);
+  const [isLocked, setIsLocked] = useState(hasDevicePin());
+  const [unlockPin, setUnlockPin] = useState('');
+  const [unlockError, setUnlockError] = useState('');
   const [profiles, setProfiles] = useState([]);
   const [activeProfileId, setActiveProfileId] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [draftProfile, setDraftProfile] = useState(EMPTY_PROFILE);
   const [cloudStatus, setCloudStatus] = useState(process.env.NODE_ENV === 'test' ? 'offline' : 'loading');
+  const [preferences, setPreferences] = useState(loadPreferences);
 
   useEffect(() => {
     const initializeProfiles = async () => {
@@ -112,7 +140,7 @@ export default function App() {
   };
 
   const completeOnboarding = () => {
-    const newProfile = { ...draftProfile, id: editingId || Date.now().toString() };
+    const newProfile = { ...draftProfile, id: editingId || Date.now().toString(), updatedAt: new Date().toISOString() };
     const updatedProfiles = editingId
       ? profiles.map((profile) => (profile.id === editingId ? newProfile : profile))
       : [...profiles, newProfile];
@@ -141,29 +169,54 @@ export default function App() {
     if (activeProfileId === idToRemove) setActiveProfileId(null);
   };
 
+  const deleteAllProfiles = async () => {
+    saveProfiles([]);
+    setActiveProfileId(null);
+    setShowPrivacySettings(false);
+    setAppState('onboarding');
+    try {
+      await deleteAllCloudProfiles();
+      setCloudStatus('synced');
+    } catch (error) {
+      console.error('Supabase delete all profiles failed:', error.message);
+      setCloudStatus(getCloudErrorStatus(error));
+    }
+  };
+
+  const updatePreference = (field, value) => {
+    setPreferences((current) => {
+      const next = { ...current, [field]: value };
+      localStorage.setItem('safechild_preferences', JSON.stringify(next));
+      return next;
+    });
+  };
+
   const speakMessage = (text) => {
-    if (!('speechSynthesis' in window)) return;
+    if (!preferences.voiceEnabled || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.9;
+    utterance.lang = preferences.language === 'tl' ? 'fil-PH' : 'en-US';
     window.speechSynthesis.speak(utterance);
   };
 
   const currentProfile = profiles.find((profile) => profile.id === activeProfileId) || draftProfile;
 
-  const triggerAction = (type, bodyPart = '') => {
+  const triggerAction = (type, detail = '') => {
     const childName = currentProfile.name || 'The child';
+    const isTagalog = preferences.language === 'tl';
     if (type === 'call') {
       setShowResponderCard(false);
       setIsCalling(true);
-      speakMessage(`Ready to call the guardian for ${childName}.`);
+      speakMessage(isTagalog ? `Handa nang tawagan ang guardian ni ${childName}.` : `Ready to call the guardian for ${childName}.`);
       return;
     }
 
     const actions = {
-      pain: { message: `${childName} says: My ${bodyPart} hurts.`, tone: 'pain' },
-      hurt: { message: `${childName} is hurt and needs help immediately.`, tone: 'hurt' },
-      lost: { message: `${childName} is lost and needs help finding their guardian.`, tone: 'lost' },
+      pain: { message: isTagalog ? `${childName}: Masakit ang ${detail} ko.` : `${childName} says: My ${detail} hurts.`, tone: 'pain' },
+      hurt: { message: isTagalog ? `${childName} ay nasaktan at kailangan ng tulong agad.` : `${childName} is hurt and needs help immediately.`, tone: 'hurt' },
+      lost: { message: isTagalog ? `Nawawala si ${childName}. Tulungan siyang mahanap ang guardian niya.` : `${childName} is lost and needs help finding their guardian.`, tone: 'lost' },
+      communication: { message: detail[preferences.language] || detail.en, tone: 'message' },
     };
     const action = actions[type];
     if (!action) return;
@@ -189,8 +242,42 @@ export default function App() {
     window.location.href = `tel:${phoneNumber}`;
   };
 
+  const unlockApp = async (event) => {
+    event.preventDefault();
+    if (await verifyDevicePin(unlockPin)) {
+      setIsLocked(false);
+      setUnlockPin('');
+      setUnlockError('');
+      return;
+    }
+    setUnlockError('Incorrect PIN. Please try again.');
+  };
+
+  if (isLocked) {
+    return (
+      <main className="app-shell lock-screen">
+        <form className="lock-card" onSubmit={unlockApp}>
+          <div className="lock-card__icon"><KidIcon name="lock" size={28} /></div>
+          <p className="eyebrow">Guardian protection</p>
+          <h1>SafeChild is locked</h1>
+          <p>Enter the device PIN to view saved child profiles.</p>
+          <input className="control" type="password" inputMode="numeric" maxLength="6" value={unlockPin} onChange={(event) => setUnlockPin(event.target.value)} placeholder="Device PIN" autoFocus />
+          {unlockError && <p className="form-error" role="alert">{unlockError}</p>}
+          <button className="button button--primary" type="submit"><KidIcon name="lock" size={18} /> Unlock</button>
+        </form>
+      </main>
+    );
+  }
+
+  const shellClasses = [
+    'app-shell',
+    preferences.largeText && 'app-shell--large-text',
+    preferences.highContrast && 'app-shell--high-contrast',
+    preferences.reducedMotion && 'app-shell--reduced-motion',
+  ].filter(Boolean).join(' ');
+
   return (
-    <main className="app-shell">
+    <main className={shellClasses}>
       {appState === 'selector' && (
         <ProfileSelector
           profiles={profiles}
@@ -201,6 +288,7 @@ export default function App() {
           onAdd={startNewProfile}
           onDelete={deleteProfile}
           onEdit={startEditProfile}
+          onOpenPrivacy={() => setShowPrivacySettings(true)}
           cloudStatus={cloudStatus}
         />
       )}
@@ -224,6 +312,8 @@ export default function App() {
           triggerAction={triggerAction}
           setShowResponderCard={setShowResponderCard}
           goBack={() => setAppState('selector')}
+          preferences={preferences}
+          updatePreference={updatePreference}
         />
       )}
 
@@ -259,6 +349,18 @@ export default function App() {
         profile={currentProfile}
         triggerAction={triggerAction}
       />
+
+      {showPrivacySettings && (
+        <PrivacySettings
+          profiles={profiles}
+          onClose={() => setShowPrivacySettings(false)}
+          onDeleteAll={deleteAllProfiles}
+          onLock={() => {
+            setShowPrivacySettings(false);
+            setIsLocked(true);
+          }}
+        />
+      )}
     </main>
   );
 }

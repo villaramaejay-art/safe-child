@@ -13,7 +13,7 @@ const cloudStatuses = {
   offline: { label: 'Saved offline' },
 };
 
-export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, onEdit, cloudStatus }) {
+export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, onEdit, onOpenPrivacy, cloudStatus }) {
   const status = cloudStatuses[cloudStatus] || cloudStatuses.offline;
 
   const handleDelete = (event, id) => {
@@ -28,9 +28,12 @@ export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, o
           <span className="brand__mark"><KidIcon name="heart" size={16} /></span>
           <span>SafeChild</span>
         </div>
-        <span className={`status-pill status-pill--${cloudStatus}`} title={status.title}>
-          <i /> {status.label}
-        </span>
+        <div className="profiles-header__actions">
+          <span className={`status-pill status-pill--${cloudStatus}`} title={status.title}>
+            <i /> {status.label}
+          </span>
+          <button className="header-tool-button" onClick={onOpenPrivacy} aria-label="Open privacy settings" title="Privacy settings"><KidIcon name="settings" size={18} /></button>
+        </div>
       </header>
 
       <div className="profiles-intro">
@@ -45,7 +48,7 @@ export default function ProfileSelector({ profiles, onSelect, onAdd, onDelete, o
         {profiles.map((profile) => (
           <article className="profile-card" key={profile.id} onClick={() => onSelect(profile.id)}>
             <div className={`profile-avatar profile-avatar--${profile.bodyType.toLowerCase()}`}>
-              <img src={profile.bodyType === 'Girl' ? girlFrontImg : boyFrontImg} alt="" />
+              <img className={profile.photoData ? 'profile-avatar__photo' : ''} src={profile.photoData || (profile.bodyType === 'Girl' ? girlFrontImg : boyFrontImg)} alt="" />
             </div>
             <div className="profile-card__body">
               <h2>{profile.name}</h2>
