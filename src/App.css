@@ -116,9 +116,16 @@ body { margin: 0; background: #e8f0ff; color: var(--ink); }
 .stage-star--two { top: 24%; right: 2px; color: #e78ca0; transform: rotate(15deg); }
 .body-figure { position: relative; display: flex; width: min(100%, 214px); height: 100%; align-items: center; justify-content: center; overflow: hidden; border: 5px solid #fff; border-radius: 82px 82px 38px 38px; background: #e8ebf4; box-shadow: 0 8px 22px rgba(77,91,147,.11); }
 .body-figure img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.body-selection { position: absolute; bottom: 40px; z-index: 4; border: 2px solid rgba(255,255,255,.9); border-radius: 30px; padding: 5px 10px; color: #687996; background: rgba(255,255,255,.9); box-shadow: 0 4px 10px rgba(77,91,147,.12); font-size: 10px; font-weight: 900; letter-spacing: .2px; transition: color .2s, background .2s, transform .2s; }
+.body-selection--visible { color: #fff; background: #ee7f98; transform: translateY(-3px); }
 .rotate-button { position: absolute; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 6px; border: 2px solid rgba(255,255,255,.65); border-radius: 30px; padding: 9px 14px; color: #fff; background: linear-gradient(135deg, #8294e5, #6477cd); box-shadow: 0 6px 13px rgba(84,104,187,.25); font-size: 11px; font-weight: 800; transition: transform .15s; }
 .rotate-button:active { transform: scale(.95); }
-.hitbox { position: absolute; border: 0; background: transparent; }
+.hitbox { position: absolute; z-index: 2; border: 2px solid transparent; border-radius: 22px; background: transparent; transition: border-color .18s, background .18s, transform .18s; }
+.hitbox:hover, .hitbox:focus-visible { border-color: rgba(238,127,152,.8); background: rgba(255,226,233,.36); }
+.hitbox__marker { position: absolute; top: 50%; left: 50%; display: grid; width: 29px; height: 29px; place-items: center; border: 2px solid rgba(255,255,255,.88); border-radius: 50%; color: #fff; background: rgba(238,127,152,.78); box-shadow: 0 4px 9px rgba(120,74,99,.2); transform: translate(-50%,-50%); transition: transform .18s, background .18s, box-shadow .18s; }
+.hitbox:hover .hitbox__marker, .hitbox:focus-visible .hitbox__marker { background: #ee7f98; transform: translate(-50%,-50%) scale(1.12); }
+.hitbox--selected { border-color: rgba(238,127,152,.95); background: rgba(255,211,221,.48); }
+.hitbox--selected .hitbox__marker { background: #e95f80; box-shadow: 0 0 0 7px rgba(238,127,152,.24), 0 5px 12px rgba(120,74,99,.25); transform: translate(-50%,-50%) scale(1.2); animation: spot-pulse .7s ease-in-out infinite alternate; }
 .hitbox--head { top: 18%; left: 28%; width: 44%; height: 22%; border-radius: 50%; }
 .hitbox--chest { top: 42%; left: 32%; width: 36%; height: 12%; }
 .hitbox--stomach { top: 55%; left: 32%; width: 36%; height: 10%; }
@@ -188,6 +195,7 @@ body { margin: 0; background: #e8f0ff; color: var(--ink); }
 .guidance-note { margin: 13px 2px 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slide-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes spot-pulse { from { box-shadow: 0 0 0 5px rgba(238,127,152,.18), 0 5px 12px rgba(120,74,99,.2); } to { box-shadow: 0 0 0 9px rgba(238,127,152,.3), 0 5px 12px rgba(120,74,99,.28); } }
 @media (max-width: 370px) {
   .dashboard-prompt { align-items: flex-start; flex-direction: column; }
   .body-picker { grid-template-columns: 68px minmax(0,1fr) 68px; padding-inline: 5px; }
